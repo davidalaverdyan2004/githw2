@@ -1,4 +1,4 @@
-package simple_connection
+package feature_postgres
 
 import (
 	"context"
@@ -7,7 +7,7 @@ import (
 	"github.com/jackc/pgx/v5"
 )
 
-func CheckConnection(ctx context.Context) {
+func CheckConnection(ctx context.Context) *pgx.Conn {
 	conn, err := pgx.Connect(ctx, "postgres://postgres:1971@localhost:5432/postgres")
 	if err != nil {
 		panic(err)
@@ -18,4 +18,5 @@ func CheckConnection(ctx context.Context) {
 	}
 
 	fmt.Println("подключение прошло успешно!")
+	return conn
 }
